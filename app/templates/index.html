@@ -1,0 +1,652 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>PlantCare AI | Smart Plant Scanner</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet"
+            href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+
+    <body>
+
+        <nav class="navbar">
+            <a href="/" class="brand">
+                <span class="brand-icon">✳</span>
+                <span>plantcare<span class="brand-light">.ai</span></span>
+            </a>
+
+            
+    <div class="nav-right">
+        <span class="nav-status">
+            <span class="status-dot"></span>
+            AI SYSTEM ONLINE
+        </span>
+
+        <span class="nav-tag">38 Plant Classes</span>
+
+        <button type="button"
+                class="theme-toggle"
+                id="theme-toggle"
+                aria-label="Toggle color theme"
+                title="Switch theme">
+            <span id="theme-icon">☾</span>
+            <span id="theme-label">Dark Mode</span>
+        </button>
+    </div>
+
+        </nav>
+
+
+        <main class="main-container">
+
+            <section class="hero">
+
+                <div class="hero-content">
+                    <div class="eyebrow">
+                        <span>✳</span> INTELLIGENT AGRICULTURE
+                    </div>
+
+                    <h1>
+                        Every leaf has<br>
+                        a <span>story to tell.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Discover plant health with AI-powered disease detection.
+                        Scan a leaf, identify potential diseases, and explore
+                        your plant's condition.
+                    </p>
+
+                    <div class="hero-features">
+                        <span>✳ 38 Plant Classes</span>
+                        <span>✳ AI-Powered Detection</span>
+                        <span>✳ Instant Analysis</span>
+                    </div>
+                </div>
+
+                
+    <div class="hero-decoration">
+        <div class="hero-image-frame">
+
+            <img
+                src="{{ url_for('static', filename='images/hero-leaves.jpeg') }}"
+                alt="Macro botanical green leaves"
+                class="hero-leaf-image"
+            >
+
+            <div class="hero-image-overlay"></div>
+
+            <div class="hero-scan-line"></div>
+
+
+            <div class="hero-image-bottom">
+                <div>
+                    <span class="hero-caption-label">PLANT HEALTH ANALYSIS</span>
+                    <strong>Nature, decoded.</strong>
+                </div>
+                <span class="hero-caption-icon">✳</span>
+            </div>
+
+            <div class="hero-floating-tag">
+                <span>✳</span>
+                AI POWERED
+            </div>
+
+        </div>
+    </div>
+
+
+            </section>
+
+
+            <section class="scanner-section" id="scanner">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">01 — PLANT SCANNER</span>
+                        <h2>Let's examine your plant.</h2>
+                        <p>Choose how you want to capture your leaf image.</p>
+                    </div>
+
+                    <div class="scanner-number">SCAN / 001</div>
+                </div>
+
+
+                <div class="scanner-card">
+
+                    <div class="mode-tabs">
+                        <button type="button"
+                                class="mode-tab active"
+                                id="upload-tab"
+                                onclick="switchMode('upload')">
+                            <span>▧</span> Upload Image
+                        </button>
+
+                        <button type="button"
+                                class="mode-tab"
+                                id="camera-tab"
+                                onclick="switchMode('camera')">
+                            <span>◎</span> Live Camera
+                        </button>
+                    </div>
+
+
+                    <form method="POST"
+                        enctype="multipart/form-data"
+                        id="prediction-form">
+
+                        <div id="upload-panel" class="scanner-panel">
+
+                            <label for="image" class="upload-area">
+                                <div class="upload-symbol">↑</div>
+                                <h3>Drop your leaf image here</h3>
+                                <p>or click to browse your device</p>
+                                <span class="file-types">JPG · JPEG · PNG / MAX 5 MB</span>
+                            </label>
+
+                        </div>
+
+
+                        <div id="camera-panel"
+                            class="scanner-panel hidden">
+
+                            <div class="camera-container">
+
+                                <video id="camera-video"
+                                    autoplay
+                                    playsinline
+                                    muted></video>
+
+                                <div id="camera-placeholder"
+                                    class="camera-placeholder">
+                                    <div class="camera-icon">◎</div>
+                                    <h3>Your camera preview</h3>
+                                    <p>Activate your camera to scan a plant leaf.</p>
+                                </div>
+
+                            </div>
+
+                            <div class="camera-controls">
+                                <button type="button"
+                                        class="secondary-button"
+                                        id="start-camera"
+                                        onclick="startCamera()">
+                                    ◎ Open Camera
+                                </button>
+
+                                <button type="button"
+                                        class="capture-button"
+                                        id="capture-photo"
+                                        onclick="capturePhoto()"
+                                        disabled>
+                                    Take Photo
+                                </button>
+
+                                <button type="button"
+                                        class="secondary-button"
+                                        onclick="stopCamera()">
+                                    Stop Camera
+                                </button>
+                            </div>
+
+                            <canvas id="camera-canvas" hidden></canvas>
+
+                            <p id="camera-message" class="camera-message">
+                                Camera permission is required.
+                            </p>
+
+                        </div>
+
+
+                        <input type="file"
+                            name="image"
+                            id="image"
+                            accept=".jpg,.jpeg,.png"
+                            required>
+
+
+                        <div id="preview-container"
+                            class="preview-container hidden">
+
+                            <div class="preview-heading">
+                                <span>IMAGE PREVIEW</span>
+                                <button type="button"
+                                        onclick="clearImage()">
+                                    Remove ×
+                                </button>
+                            </div>
+
+                            <img id="image-preview"
+                                alt="Selected plant leaf">
+
+                        </div>
+
+
+                        <div class="analyze-wrapper">
+                            <button type="submit"
+                                    class="analyze-button"
+                                    id="analyze-button">
+                                <span>✳</span>
+                                Analyze Plant
+                                <span class="button-arrow">→</span>
+                            </button>
+
+                            <p class="privacy-note">
+                                Your image is processed locally by our AI models.
+                            </p>
+                        </div>
+
+                    </form>
+
+                    {% if error %}
+                        <div class="error-message">
+                            {{ error }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+
+            {% if result %}
+
+            <section class="results-section">
+                <div class="analyzed-image-card">
+        <div class="analyzed-image-header">
+            <span class="section-label">ANALYZED IMAGE</span>
+            <span class="image-status">✓ IMAGE PROCESSED</span>
+        </div>
+
+        <div class="analyzed-image-content">
+            <img
+                src="{{ url_for('static', filename='uploads/' + result.image) }}"
+                alt="Analyzed plant leaf"
+                class="analyzed-image"
+            >
+
+            <div class="analyzed-image-info">
+                <h3>Your submitted leaf</h3>
+                <p>This is the original image used for the AI prediction.</p>
+                <span>{{ result.image }}</span>
+            </div>
+        </div>
+    </div>
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">02 — AI ANALYSIS</span>
+                        <h2>Here's what we found.</h2>
+                        <p>Our AI model has analyzed your plant leaf.</p>
+                    </div>
+
+                    <div class="result-status">✓ ANALYSIS COMPLETE</div>
+                </div>
+
+
+                <div class="results-grid">
+
+                    <article class="result-card primary-result">
+
+                        <div class="result-card-top">
+                            <span class="model-chip">PRIMARY MODEL</span>
+                            <span class="model-symbol">✳</span>
+                        </div>
+
+                        <h3>MobileNetV2</h3>
+
+                        <p class="model-description">
+                            Lightweight and efficient deep learning model.
+                        </p>
+
+                        <div class="result-divider"></div>
+
+                        {% if result.prediction.recognized %}
+                        <span class="result-label">PREDICTED CLASS</span>
+
+                        <h4 class="disease-name">
+                        {{ result.prediction.class_name.replace('__', ' - ').replace('_', ' ') }}
+                        </h4>
+                        {% else %}
+                        <span class="result-label">ANALYSIS RESULT</span>
+
+                        <h4 class="disease-name">
+                            Image Not Recognized
+                        </h4>
+
+    <p class="model-description">
+        The uploaded image does not appear to be a recognizable plant leaf.
+        Please upload a clear plant leaf image.
+    </p>
+{% endif %}
+
+                        <div class="confidence-row">
+                            <span>Confidence score</span>
+                            <strong>
+                                {{ "%.2f"|format(result.prediction.confidence) }}%
+                            </strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill"
+        data-confidence="{{ result.prediction.confidence }}">
+    </div>
+                        </div>
+
+                    </article>
+
+
+                
+
+                </div>
+
+                <div class="result-note">
+                    <span>ⓘ</span>
+                    AI predictions are estimates and should be verified
+                    with proper plant health assessment.
+                </div>
+
+            </section>
+
+            {% endif %}
+
+
+            <section class="about-section">
+
+                <div class="about-heading">
+                    <span class="section-label">03 — ABOUT THE TECHNOLOGY</span>
+                    <h2>Smart technology. Healthier plants.</h2>
+                </div>
+
+                <div class="technology-grid">
+
+                    <div class="technology-item">
+                        <span class="technology-icon">M</span>
+                        <h3>MobileNetV2</h3>
+                        <p>
+                            Efficient convolutional architecture designed
+                            for lightweight image classification.
+                        </p>
+                    </div>
+
+                    <div class="technology-item">
+                        <span class="technology-icon">V</span>
+                        <h3>VGG16</h3>
+                        <p>
+                            Deep convolutional architecture used as a
+                            comparative model for plant disease detection.
+                        </p>
+                    </div>
+
+                    <div class="technology-item">
+                        <span class="technology-icon">38</span>
+                        <h3>Plant Categories</h3>
+                        <p>
+                            Classification across 38 plant disease and
+                            healthy-leaf categories.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <footer>
+            <a href="/" class="footer-brand">✳ plantcare.ai</a>
+            <p>Plant Disease Detection Using Deep Learning</p>
+            <p class="footer-copy">Powered by MobileNetV2 · 2026</p>
+        </footer>
+
+
+        <script>
+
+    // =====================================
+    // LIGHT & DARK MODE
+    // =====================================
+
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+
+        if (theme === "dark") {
+            themeIcon.textContent = "☀";
+            themeLabel.textContent = "Light Mode";
+        } else {
+            themeIcon.textContent = "☾";
+            themeLabel.textContent = "Dark Mode";
+        }
+
+        localStorage.setItem("plantcare-theme", theme);
+    }
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem("plantcare-theme") || "light";
+    applyTheme(savedTheme);
+
+    // Toggle theme
+    themeToggle.addEventListener("click", function () {
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        applyTheme(currentTheme === "dark" ? "light" : "dark");
+    });
+
+
+            const imageInput = document.getElementById("image");
+            const previewContainer = document.getElementById("preview-container");
+            const imagePreview = document.getElementById("image-preview");
+
+            const uploadPanel = document.getElementById("upload-panel");
+            const cameraPanel = document.getElementById("camera-panel");
+
+            const video = document.getElementById("camera-video");
+            const canvas = document.getElementById("camera-canvas");
+
+            const cameraPlaceholder = document.getElementById("camera-placeholder");
+            const cameraMessage = document.getElementById("camera-message");
+
+            let cameraStream = null;
+
+
+            function switchMode(mode) {
+        const uploadTab = document.getElementById("upload-tab");
+        const cameraTab = document.getElementById("camera-tab");
+
+        const uploadPanel = document.getElementById("upload-panel");
+        const cameraPanel = document.getElementById("camera-panel");
+
+        if (mode === "upload") {
+            uploadPanel.classList.remove("hidden");
+            cameraPanel.classList.add("hidden");
+
+            uploadTab.classList.add("active");
+            cameraTab.classList.remove("active");
+
+            stopCamera();
+        } else {
+            uploadPanel.classList.add("hidden");
+            cameraPanel.classList.remove("hidden");
+
+            uploadTab.classList.remove("active");
+            cameraTab.classList.add("active");
+
+            startCamera();
+        }
+    }
+
+    window.startCamera = async function () {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            cameraMessage.textContent = "Camera is not supported by this browser.";
+            return;
+        }
+
+        try {
+            stopCamera();
+
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: { ideal: "environment" } },
+                audio: false
+            });
+
+            video.srcObject = cameraStream;
+            await video.play();
+
+            video.classList.add("camera-active");
+            cameraPlaceholder.classList.add("hidden");
+
+            document.getElementById("capture-photo").disabled = false;
+
+            cameraMessage.textContent =
+                "Camera is active. Position your leaf inside the frame.";
+
+        } catch (error) {
+            console.error("Camera error:", error);
+            cameraMessage.textContent =
+                "Unable to access camera. Please allow camera permission.";
+        }
+    };
+            function stopCamera() {
+
+                if (cameraStream) {
+
+                    cameraStream.getTracks().forEach(track => track.stop());
+
+                    cameraStream = null;
+                }
+
+                video.srcObject = null;
+                video.classList.remove("camera-active");
+
+                cameraPlaceholder.classList.remove("hidden");
+
+                document.getElementById("capture-photo").disabled = true;
+
+            }
+
+
+            function showPreview(file) {
+
+                if (!file) return;
+
+                const previewURL = URL.createObjectURL(file);
+
+                imagePreview.src = previewURL;
+
+                previewContainer.classList.remove("hidden");
+
+            }
+
+
+            function capturePhoto() {
+
+                if (!cameraStream || !video.videoWidth) return;
+
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+
+                const context = canvas.getContext("2d");
+
+                context.drawImage(
+                    video,
+                    0,
+                    0,
+                    canvas.width,
+                    canvas.height
+                );
+
+                canvas.toBlob(blob => {
+
+                    if (!blob) return;
+
+                    const capturedFile = new File(
+                        [blob],
+                        "plant_camera_capture.jpg",
+                        { type: "image/jpeg" }
+                    );
+
+                    const transfer = new DataTransfer();
+
+                    transfer.items.add(capturedFile);
+
+                    imageInput.files = transfer.files;
+
+                    showPreview(capturedFile);
+
+                    stopCamera();
+
+                    cameraMessage.textContent =
+                        "Photo captured successfully. Ready to analyze.";
+
+                }, "image/jpeg", 0.92);
+
+            }
+
+
+            imageInput.addEventListener("change", function () {
+
+                const file = this.files[0];
+
+                if (file) {
+                    showPreview(file);
+                }
+
+            });
+
+
+            function clearImage() {
+
+                imageInput.value = "";
+
+                imagePreview.src = "";
+
+                previewContainer.classList.add("hidden");
+
+            }
+
+
+            document.getElementById("prediction-form")
+                .addEventListener("submit", function (event) {
+
+                    if (!imageInput.files.length) {
+
+                        event.preventDefault();
+
+                        alert("Please upload or capture a leaf image first.");
+
+                        return;
+                    }
+
+                    document.getElementById("analyze-button").disabled = true;
+
+                    document.getElementById("analyze-button").innerHTML =
+                        "Analyzing plant...";
+
+                });
+
+
+            window.addEventListener("beforeunload", stopCamera);
+            // Set confidence progress bar widths
+    document.querySelectorAll(".progress-fill").forEach(bar => {
+        const confidence = Number(bar.dataset.confidence);
+
+        bar.style.width = `${Math.min(100, Math.max(0, confidence))}%`;
+    });
+
+        </script>
+
+    </body>
+    </html>

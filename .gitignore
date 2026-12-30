@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset
+dataset/
+
+# Model files
+models/
+
+# Uploaded images
+app/static/uploads/*
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
