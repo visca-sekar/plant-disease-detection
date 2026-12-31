@@ -84,6 +84,16 @@ mobilenet_model = load_model_with_npz(
 print("MobileNetV2 loaded successfully!")
 
 
+print("Loading VGG16...")
+
+vgg16_model = load_model_with_npz(
+    build_vgg16,
+    "vgg16_subset11k_weights.npz"
+)
+
+print("VGG16 loaded successfully!")
+
+
 # =====================================
 # LOAD CLASS NAMES
 # =====================================
@@ -131,9 +141,9 @@ def preprocess_image(image_path):
 # =====================================
 
 
-def predict_image(image_array):
+def predict_image(image_array, model):
 
-    predictions = mobilenet_model.predict(
+    predictions = model.predict(
         image_array,
         verbose=0
     )[0]
@@ -141,7 +151,6 @@ def predict_image(image_array):
     predicted_index = int(np.argmax(predictions))
     confidence = float(predictions[predicted_index]) * 100
 
-    # Batas minimum confidence
     if confidence < 50:
         return {
             "recognized": False,
@@ -154,7 +163,6 @@ def predict_image(image_array):
         "class_name": class_names[predicted_index],
         "confidence": confidence
     }
-
 
 # =====================================
 # ROUTES
@@ -203,15 +211,21 @@ def index():
                         image_path
                     )
 
-                    prediction = predict_image(
-                        image_array
+                    mobilenet_prediction = predict_image(
+                        image_array,
+                        mobilenet_model
+                    )
+
+                    vgg16_prediction = predict_image(
+                        image_array,
+                        vgg16_model
                     )
 
                     result = {
                         "image": filename,
-                        "prediction": prediction
+                        "mobilenet": mobilenet_prediction,
+                        "vgg16": vgg16_prediction
                     }
-
                 except Exception as e:
 
                     error = f"Prediction failed: {str(e)}"

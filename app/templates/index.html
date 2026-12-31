@@ -292,61 +292,119 @@
                 </div>
 
 
-                <div class="results-grid">
 
-                    <article class="result-card primary-result">
+<div class="results-grid">
 
-                        <div class="result-card-top">
-                            <span class="model-chip">PRIMARY MODEL</span>
-                            <span class="model-symbol">✳</span>
-                        </div>
+    <!-- MobileNetV2 Result -->
+    <article class="result-card primary-result">
 
-                        <h3>MobileNetV2</h3>
+        <div class="result-card-top">
+            <span class="model-chip">MODEL 1</span>
+            <span class="model-symbol">✳</span>
+        </div>
 
-                        <p class="model-description">
-                            Lightweight and efficient deep learning model.
-                        </p>
+        <h3>MobileNetV2</h3>
 
-                        <div class="result-divider"></div>
+        <p class="model-description">
+            Lightweight and efficient deep learning model.
+        </p>
 
-                        {% if result.prediction.recognized %}
-                        <span class="result-label">PREDICTED CLASS</span>
+        <div class="result-divider"></div>
 
-                        <h4 class="disease-name">
-                        {{ result.prediction.class_name.replace('__', ' - ').replace('_', ' ') }}
-                        </h4>
-                        {% else %}
-                        <span class="result-label">ANALYSIS RESULT</span>
+        {% if result.mobilenet.recognized %}
 
-                        <h4 class="disease-name">
-                            Image Not Recognized
-                        </h4>
+            <span class="result-label">PREDICTED CLASS</span>
 
-    <p class="model-description">
-        The uploaded image does not appear to be a recognizable plant leaf.
-        Please upload a clear plant leaf image.
-    </p>
-{% endif %}
+            <h4 class="disease-name">
+                {{ result.mobilenet.class_name.replace('__', ' - ').replace('_', ' ') }}
+            </h4>
 
-                        <div class="confidence-row">
-                            <span>Confidence score</span>
-                            <strong>
-                                {{ "%.2f"|format(result.prediction.confidence) }}%
-                            </strong>
-                        </div>
+        {% else %}
 
-                        <div class="progress-track">
-                            <div class="progress-fill"
-        data-confidence="{{ result.prediction.confidence }}">
-    </div>
-                        </div>
+            <span class="result-label">ANALYSIS RESULT</span>
 
-                    </article>
+            <h4 class="disease-name">
+                Image Not Recognized
+            </h4>
+
+            <p class="model-description">
+                The uploaded image does not appear to be a recognizable plant leaf.
+                Please upload a clear plant leaf image.
+            </p>
+
+        {% endif %}
+
+        <div class="confidence-row">
+            <span>Confidence score</span>
+            <strong>
+                {{ "%.2f"|format(result.mobilenet.confidence) }}%
+            </strong>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill"
+                 data-confidence="{{ result.mobilenet.confidence }}">
+            </div>
+        </div>
+
+    </article>
 
 
-                
+    <!-- VGG16 Result -->
+    <article class="result-card">
 
-                </div>
+        <div class="result-card-top">
+            <span class="model-chip">MODEL 2</span>
+            <span class="model-symbol">V</span>
+        </div>
+
+        <h3>VGG16</h3>
+
+        <p class="model-description">
+            Deep convolutional architecture for image classification.
+        </p>
+
+        <div class="result-divider"></div>
+
+        {% if result.vgg16.recognized %}
+
+            <span class="result-label">PREDICTED CLASS</span>
+
+            <h4 class="disease-name">
+                {{ result.vgg16.class_name.replace('__', ' - ').replace('_', ' ') }}
+            </h4>
+
+        {% else %}
+
+            <span class="result-label">ANALYSIS RESULT</span>
+
+            <h4 class="disease-name">
+                Image Not Recognized
+            </h4>
+
+            <p class="model-description">
+                The uploaded image does not appear to be a recognizable plant leaf.
+                Please upload a clear plant leaf image.
+            </p>
+
+        {% endif %}
+
+        <div class="confidence-row">
+            <span>Confidence score</span>
+            <strong>
+                {{ "%.2f"|format(result.vgg16.confidence) }}%
+            </strong>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill"
+                 data-confidence="{{ result.vgg16.confidence }}">
+            </div>
+        </div>
+
+    </article>
+
+</div>
 
                 <div class="result-note">
                     <span>ⓘ</span>
